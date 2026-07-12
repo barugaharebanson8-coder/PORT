@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      BANSON BARUGAHARE — Web &amp; Mobile App Developer | BANSON Digital World
+    </title>
+    <meta
+      name="description"
+      content="BANSON BARUGAHARE — Web Developer, Mobile App Developer, and Computer Science student at the University of Djelfa. Founder of BANSON Digital World. Building digital solutions that make a difference."
+    />
+    <meta
+      name="keywords"
+      content="BANSON BARUGAHARE, BANSON Digital World, Web Developer Algeria, Mobile App Developer, Flutter Developer, Computer Science Djelfa"
+    />
+    <meta name="author" content="BANSON BARUGAHARE" />
+
+    <!-- Open Graph -->
+    <meta
+      property="og:title"
+      content="BANSON BARUGAHARE — Web & Mobile App Developer"
+    />
+    <meta
+      property="og:description"
+      content="Building digital solutions that make a difference. Portfolio of BANSON BARUGAHARE, founder of BANSON Digital World."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/og-cover.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+
+    Fonts
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ============ LOADING SCREEN ============ -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__mark">
+        <span class="loader__bracket">&lt;</span>
+        <span class="loader__name">BANSON</span>
+        <span class="loader__bracket">/&gt;</span>
+      </div>
+      <div class="loader__bar">
+        <span class="loader__bar-fill" id="loaderFill"></span>
+      </div>
+      <p class="loader__status mono" id="loaderStatus">booting environment…</p>
+    </div>
+
+    <!-- ============ SCROLL PROGRESS ============ -->
+    <div
+      class="scroll-progress"
+      id="scrollProgress"
+      role="progressbar"
+      aria-hidden="true"
+    ></div>
+
+    <!-- ============ CANVAS BACKGROUND ============ -->
+    <canvas
+      id="particleCanvas"
+      class="particle-canvas"
+      aria-hidden="true"
+    ></canvas>
+
+    <!-- ============ NAVIGATION ============ -->
+    <header class="nav" id="nav">
+      <div class="nav__inner">
+        <a
+          href="#home"
+          class="nav__brand"
+          aria-label="BANSON Digital World — home"
+        >
+          <img src="image.jpeg" alt="" class="nav__logo" id="navLogo" />
+          <span class="nav__brand-text">
+            <span class="nav__brand-name">BANSON</span>
+            <span class="nav__brand-sub mono">DIGITAL WORLD</span>
+          </span>
+        </a>
+
+        <nav class="nav__links" id="navLinks" aria-label="Primary">
+          <a href="#about" class="nav__link"
+            ><span class="mono nav__num"></span>About</a
+          >
+          <a href="#skills" class="nav__link"
+            ><span class="mono nav__num"></span>Skills</a
+          >
+          <a href="#services" class="nav__link"
+            ><span class="mono nav__num"></span>Services</a
+          >
+          <a href="#work" class="nav__link"
+            ><span class="mono nav__num"></span>Work</a
+          >
+          <a href="#timeline" class="nav__link"
+            ><span class="mono nav__num"></span>Journey</a
+          >
+          <a href="#contact" class="nav__link"
+            ><span class="mono nav__num"></span>Contact</a
+          >
+        </nav>
+
+        <div class="nav__actions">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle dark and light mode"
+            aria-pressed="false"
+          >
+            <svg
+              class="theme-toggle__icon theme-toggle__icon--sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+            <svg
+              class="theme-toggle__icon theme-toggle__icon--moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <a href="#contact" class="btn btn--small btn--primary nav__cta"
+            >Hire Me</a
+          >
+          <button
+            class="nav__burger"
+            id="navBurger"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="navLinks"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="home">
+        <div class="hero__inner">
+          <div class="hero__content">
+            <!--<p class="eyebrow mono reveal" data-reveal>
+              <span class="status-dot" aria-hidden="true"></span>
+              ./status&nbsp;&nbsp;available for work
+            </p>-->
+
+            <h1 class="hero__name reveal" data-reveal>
+              <span>Hi,I'm</span> BANSON<br /><span class="hero__name-last"
+                >BARUGAHARE</span
+              >
+            </h1>
+
+            <div class="hero__role reveal" data-reveal>
+              <span class="mono hero__role-prefix">&gt;</span>
+              <span id="typedRole" class="hero__role-text"></span
+              ><span class="hero__cursor" aria-hidden="true">_</span>
+            </div>
+
+            <p class="hero__intro reveal" data-reveal>
+              Passionate Computer Science student and developer specializing in
+              creating modern websites, web applications, and mobile solutions
+              that solve real-world problems.
+            </p>
+
+            <div class="hero__cta reveal" data-reveal>
+              <a href="#contact" class="btn btn--primary">Hire Me</a>
+              <a href="#work" class="btn btn--ghost">View Projects</a>
+              <a
+                href="assets/Banson-Barugahare-CV.pdf"
+                class="btn btn--ghost"
+                download
+                >Download CV</a
+              >
+              <a href="#contact" class="btn btn--text"
+                >Let's Talk <span aria-hidden="true">→</span></a
+              >
+            </div>
+
+            <div class="hero__meta mono reveal" data-reveal>
+              <span>Djelfa, Algeria</span>
+              <span class="hero__meta-divider">/</span>
+              <span>Univ. of Djelfa — CS</span>
+              <span class="hero__meta-divider">/</span>
+              <span>BANSON Digital World</span>
+            </div>
+          </div>
+
+          <div class="hero__visual reveal" data-reveal>
+            <div class="hero__photo-frame">
+              <div class="hero__photo-placeholder" id="heroPhoto">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                >
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+                </svg>
+                <span class="mono">
+                  <img src="image1.jpeg" alt="image1" class="hero__photo-img" />
+                </span>
+              </div>
+              <div class="hero__photo-tag mono">BDW</div>
+            </div>
+            <!--<div class="hero__card hero__card--build mono">
+              <span class="status-dot status-dot--ok" aria-hidden="true"></span>
+              build passing
+            </div>
+           <div class="hero__card hero__card--stack mono">
+              flutter · node · react
+            </div>-->
+          </div>
+        </div>
+
+        <a
+          href="#about"
+          class="hero__scroll-cue mono"
+          aria-label="Scroll to About section"
+          >scroll<span class="hero__scroll-line"></span
+        ></a>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="section" id="about">
+        <div class="section__inner">
+          <!--<p class="eyebrow mono reveal" data-reveal>$ ./about.sh</p>-->
+          <h2 class="section__title reveal" data-reveal>About Me</h2>
+
+          <div class="about__grid">
+            <div class="about__copy reveal" data-reveal>
+              <p>
+                I'm a Computer Science student at the
+                <strong>University of Djelfa</strong>, Algeria, and the founder
+                of <strong>BANSON Digital World</strong> — a personal brand
+                built around one idea: technology should solve real problems for
+                real people.
+              </p>
+              <p>
+                My path into software started the way most developers' do — with
+                curiosity. Taking things apart to understand how they worked
+                turned into building things of my own: small websites, then full
+                web applications, then mobile apps. Every project taught me
+                something my coursework couldn't, and every bug fixed sharpened
+                the way I think.
+              </p>
+              <p>
+                Today I work across the stack — front end, back end, and mobile
+                — because I'd rather understand a product end to end than
+                specialize too early. I care about writing code that's clean
+                enough for someone else to read, and design that's simple enough
+                for anyone to use.
+              </p>
+              <p>
+                My goal is to grow into a software engineer and entrepreneur who
+                builds products people genuinely rely on — starting with the
+                freelance and academic projects I'm shipping right now, and
+                growing BANSON Digital World into a name people trust for
+                serious development work.
+              </p>
+            </div>
+
+            <div class="about__panels reveal" data-reveal>
+              <div class="about__panel">
+                <h3 class="mono about__panel-label">education</h3>
+                <p class="about__panel-title">B.Sc. Computer Science</p>
+                <p class="about__panel-sub">
+                  University of Djelfa, Algeria — in progress
+                </p>
+              </div>
+              <div class="about__panel">
+                <h3 class="mono about__panel-label">objective</h3>
+                <p class="about__panel-title">
+                  Internships &amp; freelance development
+                </p>
+                <p class="about__panel-sub">
+                  Web &amp; mobile projects, remote-friendly
+                </p>
+              </div>
+              <div class="about__panel">
+                <h3 class="mono about__panel-label">mission</h3>
+                <p class="about__panel-title">
+                  Build digital solutions that make a difference
+                </p>
+                <p class="about__panel-sub">
+                  One product at a time, through BANSON Digital World
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SKILLS ============ -->
+      <section class="section section--alt" id="skills">
+        <div class="section__inner">
+          <!--  <p class="eyebrow mono reveal" data-reveal>$ ./skills.sh --list</p>-->
+          <h2 class="section__title reveal" data-reveal>Skills &amp; Tools</h2>
+          <p class="section__lede reveal" data-reveal>
+            The languages, frameworks and tools I use to take a product from
+            idea to deployed.
+          </p>
+
+          <div class="skills__grid">
+            <div class="skill-group reveal" data-reveal>
+              <h3 class="skill-group__title">
+                <span class="mono skill-group__tag">frontend</span>
+              </h3>
+              <ul class="skill-list">
+                <li class="skill-item">
+                  <span class="skill-item__name">HTML5</span
+                  ><span class="skill-bar"
+                    ><span class="skill-bar__fill" data-level="92"></span
+                  ></span>
+                </li>
+                <li class="skill-item">
+                  <span class="skill-item__name">CSS3</span
+                  ><span class="skill-bar"
+                    ><span class="skill-bar__fill" data-level="90"></span
+                  ></span>
+                </li>
+                <li class="skill-item">
+                  <span class="skill-item__name">JavaScript</span
+                  ><span class="skill-bar"
+                    ><span class="skill-bar__fill" data-level="85"></span
+                  ></span>
+                </li>
+                <li class="skill-item">
+                  <span class="skill-item__name">Responsive Design</span
+                  ><span class="skill-bar"
+                    ><span class="skill-bar__fill" data-level="90"></span
+                  ></span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="skill-group reveal" data-reveal>
+              <h3 class="skill-group__title">
+                <span class="mono skill-group__tag">backend</span>
+              </h3>
+              <ul class="skill-list">
+                <li class="skill-item">
+                  <span class="skill-item__name">Node.js</span
+                  ><span class="skill-bar"
+                    ><span class="skill-bar__fill" data-level="78"></span
+                  ></span>
+                </li>
+                <li class="skill-item">
+                  <span class="skill-item__name">PHP</span
+                  ><span class="skill-bar"
+                    ><span class="skill-bar__fill" data-level="72"></span
+                  ></span>
+                </li>
+                <li class="skill-item">
+                  <span class="skill-item__name">Python</span
+                  ><span class="skill-bar"
+                    ><span class="skill-bar__fill" data-level="75"></span
+                  ></span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="skill-group reveal" data-reveal>
+              <h3 class="skill-group__title">
+                <span class="mono skill-group__tag">database</span>
+              </h3>
+              <ul class="skill-list">
+                <li class="skill-item">
+                  <span class="skill-item__name">MySQL</span
+                  ><span class="skill-bar"
+                    ><span class="skill-bar__fill" data-level="80"></span
+                  ></span>
+                </li>
+                <li class="skill-item">
+                  <span class="skill-item__name">MongoDB</span
+                  ><span class="skill-bar"
+                    ><span class="skill-bar__fill" data-level="74"></span
+                  ></span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="skill-group reveal" data-reveal>
+              <h3 class="skill-group__title">
+                <span class="mono skill-group__tag">mobile</span>
+              </h3>
+              <ul class="skill-list">
+                <li class="skill-item">
+                  <span class="skill-item__name">Flutter</span
+                  ><span class="skill-bar"
+                    ><span class="skill-bar__fill" data-level="80"></span
+                  ></span>
+                </li>
+                <li class="skill-item">
+                  <span class="skill-item__name">Android Development</span
+                  ><span class="skill-bar"
+                    ><span class="skill-bar__fill" data-level="70"></span
+                  ></span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="skill-group reveal" data-reveal>
+              <h3 class="skill-group__title">
+                <span class="mono skill-group__tag">tools</span>
+              </h3>
+              <ul class="skill-list">
+                <li class="skill-item">
+                  <span class="skill-item__name">Git &amp; GitHub</span
+                  ><span class="skill-bar"
+                    ><span class="skill-bar__fill" data-level="85"></span
+                  ></span>
+                </li>
+                <li class="skill-item">
+                  <span class="skill-item__name">VS Code</span
+                  ><span class="skill-bar"
+                    ><span class="skill-bar__fill" data-level="95"></span
+                  ></span>
+                </li>
+                <li class="skill-item">
+                  <span class="skill-item__name">Figma</span
+                  ><span class="skill-bar"
+                    ><span class="skill-bar__fill" data-level="68"></span
+                  ></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SERVICES ============ -->
+      <section class="section" id="services">
+        <div class="section__inner">
+          <!--<p class="eyebrow mono reveal" data-reveal>$ ./services.sh</p>-->
+          <h2 class="section__title reveal" data-reveal>
+            What I Can Build For You
+          </h2>
+          <p class="section__lede reveal" data-reveal>
+            End-to-end development services for businesses, startups and
+            individuals.
+          </p>
+
+          <div class="services__grid">
+            <article class="service-card reveal" data-reveal>
+              <span class="mono service-card__index">01</span>
+              <h3 class="service-card__title">
+                Professional Website Development
+              </h3>
+              <p class="service-card__desc">
+                Fast, responsive, SEO-ready websites built from scratch around
+                your goals.
+              </p>
+            </article>
+            <article class="service-card reveal" data-reveal>
+              <span class="mono service-card__index">02</span>
+              <h3 class="service-card__title">
+                Mobile Application Development
+              </h3>
+              <p class="service-card__desc">
+                Cross-platform apps with Flutter, built for performance on
+                Android and beyond.
+              </p>
+            </article>
+            <article class="service-card reveal" data-reveal>
+              <span class="mono service-card__index">03</span>
+              <h3 class="service-card__title">UI/UX Design</h3>
+              <p class="service-card__desc">
+                Interfaces designed around how people actually use your product,
+                not just how it looks.
+              </p>
+            </article>
+            <article class="service-card reveal" data-reveal>
+              <span class="mono service-card__index">04</span>
+              <h3 class="service-card__title">API Integration</h3>
+              <p class="service-card__desc">
+                Connecting your product to the third-party services and data it
+                needs to run.
+              </p>
+            </article>
+            <article class="service-card reveal" data-reveal>
+              <span class="mono service-card__index">05</span>
+              <h3 class="service-card__title">Database Design</h3>
+              <p class="service-card__desc">
+                Structured, scalable data models for MySQL and MongoDB that grow
+                with your app.
+              </p>
+            </article>
+            <article class="service-card reveal" data-reveal>
+              <span class="mono service-card__index">06</span>
+              <h3 class="service-card__title">Website Maintenance</h3>
+              <p class="service-card__desc">
+                Ongoing updates, fixes and improvements so your site stays fast
+                and secure.
+              </p>
+            </article>
+            <article class="service-card reveal" data-reveal>
+              <span class="mono service-card__index">07</span>
+              <h3 class="service-card__title">Portfolio Website Development</h3>
+              <p class="service-card__desc">
+                Personal sites that present your work and story the way this one
+                presents mine.
+              </p>
+            </article>
+            <article class="service-card reveal" data-reveal>
+              <span class="mono service-card__index">08</span>
+              <h3 class="service-card__title">Business Website Development</h3>
+              <p class="service-card__desc">
+                Marketing-ready sites that turn visitors into customers and
+                leads.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ STATISTICS ============ -->
+      <section class="stats" id="stats">
+        <div class="stats__inner">
+          <div class="stat reveal" data-reveal>
+            <span class="stat__num mono" data-count="14" data-suffix="+"
+              >0</span
+            >
+            <span class="stat__label">Projects Completed</span>
+          </div>
+          <div class="stat reveal" data-reveal>
+            <span class="stat__num mono" data-count="12" data-suffix="+"
+              >0</span
+            >
+            <span class="stat__label">Technologies Learned</span>
+          </div>
+          <div class="stat reveal" data-reveal>
+            <span class="stat__num mono" data-count="6" data-suffix="+">0</span>
+            <span class="stat__label">Happy Clients</span>
+          </div>
+          <div class="stat reveal" data-reveal>
+            <span class="stat__num mono" data-count="1800" data-suffix="+"
+              >0</span
+            >
+            <span class="stat__label">Coding Hours</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PORTFOLIO / WORK ============ -->
+      <section class="section" id="work">
+        <div class="section__inner">
+          <!-- <p class="eyebrow mono reveal" data-reveal>$ ./projects.sh --all</p>-->
+          <h2 class="section__title reveal" data-reveal>Selected Work</h2>
+          <p class="section__lede reveal" data-reveal>
+            A mix of web, mobile, design and academic projects.
+          </p>
+
+          <div
+            class="filters reveal"
+            data-reveal
+            role="tablist"
+            aria-label="Filter projects by category"
+          >
+            <button
+              class="filter-btn is-active"
+              data-filter="all"
+              role="tab"
+              aria-selected="true"
+            >
+              All
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="web"
+              role="tab"
+              aria-selected="false"
+            >
+              Web Development
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="mobile"
+              role="tab"
+              aria-selected="false"
+            >
+              Mobile Apps
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="design"
+              role="tab"
+              aria-selected="false"
+            >
+              UI/UX
+            </button>
+            <button
+              class="filter-btn"
+              data-filter="academic"
+              role="tab"
+              aria-selected="false"
+            >
+              Academic
+            </button>
+          </div>
+
+          <div class="projects__grid" id="projectsGrid">
+            <article
+              class="project-card reveal"
+              data-reveal
+              data-category="web"
+            >
+              <div class="project-card__media">
+                <span class="mono project-card__placeholder"
+                  >project-01.jpg</span
+                >
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Local Business Storefront</h3>
+                <p class="project-card__desc">
+                  A responsive marketing site with booking form and SEO-friendly
+                  structure for a local business.
+                </p>
+                <ul class="project-card__stack mono">
+                  <li>HTML5</li>
+                  <li>CSS3</li>
+                  <li>JavaScript</li>
+                </ul>
+                <div class="project-card__links">
+                  <a href="#" class="project-link">GitHub</a>
+                  <a href="#" class="project-link">Live Demo</a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal"
+              data-reveal
+              data-category="web"
+            >
+              <div class="project-card__media">
+                <span class="mono project-card__placeholder"
+                  >project-02.jpg</span
+                >
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Task Management Web App</h3>
+                <p class="project-card__desc">
+                  A full-stack productivity app with authentication,
+                  persistence, and a MySQL backend.
+                </p>
+                <ul class="project-card__stack mono">
+                  <li>Node.js</li>
+                  <li>MySQL</li>
+                  <li>JavaScript</li>
+                </ul>
+                <div class="project-card__links">
+                  <a href="#" class="project-link">GitHub</a>
+                  <a href="#" class="project-link">Live Demo</a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal"
+              data-reveal
+              data-category="mobile"
+            >
+              <div class="project-card__media">
+                <span class="mono project-card__placeholder"
+                  >project-03.jpg</span
+                >
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Campus Companion App</h3>
+                <p class="project-card__desc">
+                  A Flutter app helping students track schedules, grades and
+                  campus announcements.
+                </p>
+                <ul class="project-card__stack mono">
+                  <li>Flutter</li>
+                  <li>Firebase</li>
+                </ul>
+                <div class="project-card__links">
+                  <a href="#" class="project-link">GitHub</a>
+                  <a href="#" class="project-link">Live Demo</a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal"
+              data-reveal
+              data-category="mobile"
+            >
+              <div class="project-card__media">
+                <span class="mono project-card__placeholder"
+                  >project-04.jpg</span
+                >
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Expense Tracker App</h3>
+                <p class="project-card__desc">
+                  A cross-platform budgeting app with charts, categories, and
+                  local data storage.
+                </p>
+                <ul class="project-card__stack mono">
+                  <li>Flutter</li>
+                  <li>SQLite</li>
+                </ul>
+                <div class="project-card__links">
+                  <a href="#" class="project-link">GitHub</a>
+                  <a href="#" class="project-link">Live Demo</a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal"
+              data-reveal
+              data-category="design"
+            >
+              <div class="project-card__media">
+                <span class="mono project-card__placeholder"
+                  >project-05.jpg</span
+                >
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">
+                  BANSON Digital World Brand Kit
+                </h3>
+                <p class="project-card__desc">
+                  Logo, color system and UI kit designed in Figma for the BANSON
+                  Digital World brand.
+                </p>
+                <ul class="project-card__stack mono">
+                  <li>Figma</li>
+                  <li>Branding</li>
+                </ul>
+                <div class="project-card__links">
+                  <a href="#" class="project-link">GitHub</a>
+                  <a href="#" class="project-link">Live Demo</a>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal"
+              data-reveal
+              data-category="academic"
+            >
+              <div class="project-card__media">
+                <span class="mono project-card__placeholder"
+                  >project-06.jpg</span
+                >
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">University Library System</h3>
+                <p class="project-card__desc">
+                  A database-driven coursework project for managing book loans
+                  and inventory at scale.
+                </p>
+                <ul class="project-card__stack mono">
+                  <li>Python</li>
+                  <li>MongoDB</li>
+                </ul>
+                <div class="project-card__links">
+                  <a href="#" class="project-link">GitHub</a>
+                  <a href="#" class="project-link">Live Demo</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TIMELINE ============ -->
+      <section class="section section--alt" id="timeline">
+        <div class="section__inner">
+          <!-- <p class="eyebrow mono reveal" data-reveal>$ ./journey.sh --log</p>-->
+          <h2 class="section__title reveal" data-reveal>
+            Education &amp; Experience
+          </h2>
+
+          <ol class="timeline">
+            <li class="timeline__item reveal" data-reveal>
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <span class="mono timeline__date">in progress</span>
+              <h3 class="timeline__title">
+                B.Sc. Computer Science — University of Djelfa
+              </h3>
+              <p class="timeline__desc">
+                Coursework spanning algorithms, databases, software engineering
+                and mobile development, alongside independent freelance work.
+              </p>
+            </li>
+            <li class="timeline__item reveal" data-reveal>
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <span class="mono timeline__date">ongoing</span>
+              <h3 class="timeline__title">
+                Freelance Web &amp; Mobile Projects
+              </h3>
+              <p class="timeline__desc">
+                Building websites and apps for early clients under the BANSON
+                Digital World name — full project list in the Work section
+                above.
+              </p>
+            </li>
+            <li class="timeline__item reveal" data-reveal>
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <span class="mono timeline__date">planned</span>
+              <h3 class="timeline__title">Certifications</h3>
+              <p class="timeline__desc">
+                Pursuing certifications in mobile development and cloud
+                platforms to deepen formal expertise.
+                <span class="timeline__placeholder"
+                  >— add certification name &amp; issuer here</span
+                >
+              </p>
+            </li>
+            <li class="timeline__item reveal" data-reveal>
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <span class="mono timeline__date">next</span>
+              <h3 class="timeline__title">Internship / Industry Experience</h3>
+              <p class="timeline__desc">
+                Actively seeking an internship or junior role to apply these
+                skills in a professional team setting.
+                <span class="timeline__placeholder">— update once secured</span>
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ TESTIMONIALS ============ -->
+      <section class="section" id="testimonials">
+        <div class="section__inner">
+          <!--<p class="eyebrow mono reveal" data-reveal>$ ./testimonials.sh</p>-->
+          <h2 class="section__title reveal" data-reveal>What Clients Say</h2>
+
+          <div class="testimonials__grid">
+            <blockquote class="testimonial-card reveal" data-reveal>
+              <p class="testimonial-card__quote">
+                "Placeholder testimonial — add a real client quote about working
+                with BANSON here once available."
+              </p>
+              <footer class="testimonial-card__footer">
+                <span class="testimonial-card__avatar mono">?</span>
+                <span>
+                  <span class="testimonial-card__name">Client Name</span>
+                  <span class="testimonial-card__role mono">Role, Company</span>
+                </span>
+              </footer>
+            </blockquote>
+            <blockquote class="testimonial-card reveal" data-reveal>
+              <p class="testimonial-card__quote">
+                "Placeholder testimonial — add a real client quote about working
+                with BANSON here once available."
+              </p>
+              <footer class="testimonial-card__footer">
+                <span class="testimonial-card__avatar mono">?</span>
+                <span>
+                  <span class="testimonial-card__name">Client Name</span>
+                  <span class="testimonial-card__role mono">Role, Company</span>
+                </span>
+              </footer>
+            </blockquote>
+            <blockquote class="testimonial-card reveal" data-reveal>
+              <p class="testimonial-card__quote">
+                "Placeholder testimonial — add a real client quote about working
+                with BANSON here once available."
+              </p>
+              <footer class="testimonial-card__footer">
+                <span class="testimonial-card__avatar mono">?</span>
+                <span>
+                  <span class="testimonial-card__name">Client Name</span>
+                  <span class="testimonial-card__role mono">Role, Company</span>
+                </span>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BLOG PREVIEW ============ -->
+      <section class="section section--alt" id="blog">
+        <div class="section__inner">
+          <!-- <p class="eyebrow mono reveal" data-reveal>$ ./blog.sh --recent</p>-->
+          <h2 class="section__title reveal" data-reveal>
+            Writing &amp; Insights
+          </h2>
+          <p class="section__lede reveal" data-reveal>
+            Notes on what I'm learning and building.
+          </p>
+
+          <div class="blog__grid">
+            <article class="blog-card reveal" data-reveal>
+              <span class="mono blog-card__date">placeholder</span>
+              <h3 class="blog-card__title">
+                Getting Started with Flutter for Web Developers
+              </h3>
+              <p class="blog-card__desc">
+                Why learning Flutter felt natural coming from a JavaScript
+                background — and where it didn't.
+              </p>
+              <a href="#" class="project-link">Read Article</a>
+            </article>
+            <article class="blog-card reveal" data-reveal>
+              <span class="mono blog-card__date">placeholder</span>
+              <h3 class="blog-card__title">
+                Designing Databases That Don't Fall Apart
+              </h3>
+              <p class="blog-card__desc">
+                Lessons from structuring a MySQL schema for a real client
+                project.
+              </p>
+              <a href="#" class="project-link">Read Article</a>
+            </article>
+            <article class="blog-card reveal" data-reveal>
+              <span class="mono blog-card__date">placeholder</span>
+              <h3 class="blog-card__title">
+                What University Doesn't Teach About Shipping Software
+              </h3>
+              <p class="blog-card__desc">
+                The gap between coursework and client work, and how I'm closing
+                it.
+              </p>
+              <a href="#" class="project-link">Read Article</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="section contact" id="contact">
+        <div class="section__inner">
+          <!-- <p class="eyebrow mono reveal" data-reveal>$ ./contact.sh --send</p>-->
+          <h2 class="section__title reveal" data-reveal>Let's Talk</h2>
+          <p class="section__lede reveal" data-reveal>
+            Have a project in mind, an internship to offer, or just want to say
+            hello? I'd love to hear from you.
+          </p>
+
+          <div class="contact__grid">
+            <div class="contact__info reveal" data-reveal>
+              <div class="contact__info-row">
+                <span class="mono contact__info-label">location</span>
+                <span class="contact__info-value">Djelfa, Algeria</span>
+              </div>
+              <div class="contact__info-row">
+                <span class="mono contact__info-label">email</span>
+                <a
+                  href="mailto:barugaharebanson8@gmail.com"
+                  class="contact__info-value contact__info-value--link"
+                  >barugaharebanson8@gmail.com</a
+                >
+              </div>
+              <div class="contact__info-row">
+                <span class="mono contact__info-label">phone</span>
+                <a
+                  href="tel:+213553119103"
+                  class="contact__info-value contact__info-value--link"
+                  >+213 553 119 103</a
+                >
+              </div>
+              <div class="contact__info-row">
+                <span class="mono contact__info-label">phone</span>
+                <a
+                  href="tel:+256764703482"
+                  class="contact__info-value contact__info-value--link"
+                  >+256 764 703 482</a
+                >
+              </div>
+
+              <div class="contact__social">
+                <a href="#" class="social-icon" aria-label="LinkedIn"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-9h3v9zm-1.5-10.27c-.97 0-1.75-.78-1.75-1.75s.78-1.75 1.75-1.75 1.75.78 1.75 1.75-.78 1.75-1.75 1.75zm13.5 10.27h-3v-4.5c0-1.07-.02-2.45-1.5-2.45s-1.73 1.17-1.73 2.38v4.57h-3v-9h2.88v1.23h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.59v4.74z"
+                    /></svg
+                ></a>
+                <a href="#" class="social-icon" aria-label="GitHub"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.93c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.27 5.69.42.36.78 1.07.78 2.16v3.2c0 .31.21.66.79.55C20.21 21.38 23.5 17.08 23.5 12c0-6.35-5.15-11.5-11.5-11.5z"
+                    /></svg
+                ></a>
+                <a href="#" class="social-icon" aria-label="X (Twitter)"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M18.9 1.5h3.68l-8.04 9.19L24 22.5h-7.41l-5.8-7.59-6.64 7.59H.46l8.6-9.83L0 1.5h7.59l5.24 6.93zm-1.29 18.81h2.04L6.49 3.58H4.3z"
+                    /></svg
+                ></a>
+                <a href="#" class="social-icon" aria-label="Facebook"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99C18.34 21.13 22 16.99 22 12z"
+                    /></svg
+                ></a>
+                <a href="#" class="social-icon" aria-label="Instagram"
+                  ><svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.64-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.64-.07 4.85-.07zM12 0C8.74 0 8.33.01 7.05.07c-1.27.06-2.15.26-2.91.56-.79.31-1.46.72-2.13 1.38-.66.67-1.07 1.34-1.38 2.13-.3.76-.5 1.64-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.66 1.34 1.07 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.66-.67 1.07-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a7.4 7.4 0 0 0-1.38-2.13A7.4 7.4 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-10.84a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+
+            <form
+              class="contact__form reveal"
+              data-reveal
+              id="contactForm"
+              novalidate
+            >
+              <div class="form-row">
+                <label class="form-label mono" for="fullName">Full Name</label>
+                <input
+                  class="form-input"
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  autocomplete="name"
+                  required
+                />
+                <span class="form-error" id="err-fullName" role="alert"></span>
+              </div>
+              <div class="form-row">
+                <label class="form-label mono" for="email">Email Address</label>
+                <input
+                  class="form-input"
+                  type="email"
+                  id="email"
+                  name="email"
+                  autocomplete="email"
+                  required
+                />
+                <span class="form-error" id="err-email" role="alert"></span>
+              </div>
+              <div class="form-row">
+                <label class="form-label mono" for="subject">Subject</label>
+                <input
+                  class="form-input"
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  required
+                />
+                <span class="form-error" id="err-subject" role="alert"></span>
+              </div>
+              <div class="form-row">
+                <label class="form-label mono" for="message">Message</label>
+                <textarea
+                  class="form-input form-textarea"
+                  id="message"
+                  name="message"
+                  rows="5"
+                  required
+                ></textarea>
+                <span class="form-error" id="err-message" role="alert"></span>
+              </div>
+
+              <div class="contact__form-actions">
+                <button type="submit" class="btn btn--primary">
+                  Send Message
+                </button>
+                <a
+                  href="mailto:barugaharebanson8@gmail.com?subject=Let%27s%20talk"
+                  class="btn btn--ghost"
+                  >Schedule a Meeting</a
+                >
+              </div>
+              <p
+                class="form-success mono"
+                id="formSuccess"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__top">
+          <a href="#home" class="nav__brand footer__brand">
+            <img src="image.jpeg" alt="" class="nav__logo" />
+            <span class="nav__brand-text">
+              <span class="nav__brand-name">BANSON</span>
+              <span class="nav__brand-sub mono">DIGITAL WORLD</span>
+            </span>
+          </a>
+          <p class="footer__motto">
+            "Building Digital Solutions That Make a Difference"
+          </p>
+        </div>
+
+        <div class="footer__grid">
+          <div class="footer__col">
+            <h4 class="mono footer__col-title">quick links</h4>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#work">Work</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div class="footer__col">
+            <h4 class="mono footer__col-title">services</h4>
+            <a href="#services">Web Development</a>
+            <a href="#services">Mobile Apps</a>
+            <a href="#services">UI/UX Design</a>
+            <a href="#services">Maintenance</a>
+          </div>
+          <div class="footer__col">
+            <h4 class="mono footer__col-title">contact</h4>
+            <a href="mailto:barugaharebanson8@gmail.com"
+              >barugaharebanson8@gmail.com</a
+            >
+            <a href="tel:+213553119103">+213 553 119 103</a>
+            <a href="tel:+256764703482">+256 764 703 482</a>
+          </div>
+          <div class="footer__col">
+            <h4 class="mono footer__col-title">follow</h4>
+            <div class="footer__social">
+              <a href="#" class="social-icon" aria-label="LinkedIn"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-9h3v9zm-1.5-10.27c-.97 0-1.75-.78-1.75-1.75s.78-1.75 1.75-1.75 1.75.78 1.75 1.75-.78 1.75-1.75 1.75zm13.5 10.27h-3v-4.5c0-1.07-.02-2.45-1.5-2.45s-1.73 1.17-1.73 2.38v4.57h-3v-9h2.88v1.23h.04c.4-.76 1.38-1.56 2.84-1.56 3.04 0 3.6 2 3.6 4.59v4.74z"
+                  /></svg
+              ></a>
+              <a href="#" class="social-icon" aria-label="GitHub"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.93c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.27 5.69.42.36.78 1.07.78 2.16v3.2c0 .31.21.66.79.55C20.21 21.38 23.5 17.08 23.5 12c0-6.35-5.15-11.5-11.5-11.5z"
+                  /></svg
+              ></a>
+              <a href="#" class="social-icon" aria-label="X (Twitter)"
+                ><svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M18.9 1.5h3.68l-8.04 9.19L24 22.5h-7.41l-5.8-7.59-6.64 7.59H.46l8.6-9.83L0 1.5h7.59l5.24 6.93zm-1.29 18.81h2.04L6.49 3.58H4.3z"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <p>
+            © <span id="year">2026</span> BANSON Digital World. All Rights
+            Reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============ FLOATING UI ============ -->
+    <a href="#contact" class="float-contact" aria-label="Contact me">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path
+          d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+        />
+      </svg>
+    </a>
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
